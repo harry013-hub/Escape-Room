@@ -1,0 +1,180 @@
+
+end = True
+tend = True
+key = False
+canexit = False
+
+
+o_r = 1;
+o_c = 1;
+
+room = [
+    "xxxxxxxxx",
+    "x..e....x",
+    "xpxx.xx.x",
+    "x.xxpxx.x",
+    "x.xx.xx.x",
+    "x......ex",
+    "xxxxxxxxx",
+]
+
+for row in room:
+  print(row)
+
+
+player_row,player_col = o_r,o_c
+
+test = False
+
+def move(current_row, current_col, direction,room):
+    if direction == "up":
+        if(room[current_row - 1][current_col] == "x"):
+          print("Ouch - a wall.")
+          return current_row,current_col
+        elif(room[current_row - 1][current_col] == "p"):
+          puzzle()
+          if end == False:
+            return current_row, current_col
+          return current_row - 1, current_col
+        else: 
+          return current_row - 1, current_col
+
+    elif direction == "down":
+        if(room[current_row + 1][current_col] == "x"):
+          print("Ouch - a wall.")
+          return current_row,current_col
+        elif(room[current_row + 1][current_col] == "p"):
+          puzzle()
+          if end == False:
+            return current_row, current_col
+          return current_row + 1, current_col
+        else: 
+          return current_row + 1, current_col
+    
+    elif direction == "left":
+       if(room[current_row][current_col - 1] == "x"):
+          print("Ouch - a wall.")
+          return current_row,current_col
+       elif(room[current_row][current_col - 1] == "p"):
+          puzzle()
+          if end == False:
+            return current_row, current_col
+          return current_row, current_col - 1
+       else: 
+          return current_row, current_col - 1
+          
+    elif direction == "right":
+        if(room[current_row][current_col + 1] == "x"):
+          print("Ouch - a wall.")
+          return current_row,current_col
+        elif(room[current_row][current_col + 1] == "p"):
+          puzzle()
+          if end == False:
+            return current_row, current_col
+          return current_row, current_col + 1
+        else: 
+          return current_row, current_col + 1   
+    else:
+        return current_row, current_col
+def announce_walls(current_row, current_col):
+    if room[current_row - 1][current_col] == "x":
+        print("There is a wall above you.")
+    if room[current_row + 1][current_col] == "x":
+        print("There is a wall below you.")
+    if room[current_row][current_col - 1] == "x":
+        print("There is a wall to the left you.")
+    if room[current_row][current_col + 1] == "x":
+        print("There is a wall to the right you.")
+def puzzle():
+    global end
+    global key
+    if (key == True):
+      return True
+
+  
+    Max_Tries = 3
+    count = 0
+    passwords = ["crypt", "witch", "bones", "ritual", "dagger"]
+    correct = random.choice(passwords)
+    for word in passwords:
+        if word == correct:
+            print(word.capitalize())
+        else:
+            print(word)
+          
+    
+    
+    while count < Max_Tries:
+      guess = input("Guess the password: ")
+      if (guess == correct):
+        print("You got it!")
+        key = True
+        return True
+        
+      else:
+        count += 1
+        trys = Max_Tries - count
+        
+        if (trys > 0):
+            print(f"Wrong — try again next time, {trys} tries left.")
+        else:    
+            print("You're stuck here forever")
+            end = False
+            return False
+            
+
+
+# TODO (L5): ask the player for their name and greet them.
+import random
+
+
+print("Welcome to the Haunted Escape Room!")
+name = input("What is your name: ")
+print(f"Welcome, to your infinite NightMare {name}!")
+print("Escape if you dare, but not without a key")
+
+# door = input("Which door (1, 2, or 3)? ")
+# while door != correct_door:
+#     print("The door is locked.")
+#     door = input("Which door (1, 2, or 3)? ")
+# print("You escaped!")
+
+
+# door = input("Pick a direction: (left, forward, right): ")
+
+# while door != correct_password:
+#    print("Wrong, your lost. You go back")
+#    door = input("Pick a direction: (left, forward, right): ")
+
+while room[player_row][player_col] != 'e':
+    
+    
+      announce_walls(player_row, player_col)
+      direction = input("Which way? (up/down/left/right): ")
+        
+      if (direction == "stop"):
+          test = True
+          break
+      player_row, player_col = move(player_row, player_col, direction, room)
+      if (end == False):
+        tend = False
+        break
+
+      
+      print(f"You are at ({player_row}, {player_col})")
+
+      if (room[player_row][player_col] == "e"):
+              if (key == False):
+                print(f"Go back and Find the key. {name} is reset back to start!")
+                player_row,player_col = o_r,o_c
+              else:
+                canexit = True
+
+
+  
+if (test == False and tend == True and canexit == True):
+    print("You escaped!")
+elif(test == True and tend == True):
+    print("Test End")
+else:
+  print("Game Over")
